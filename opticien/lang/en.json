@@ -1,0 +1,14 @@
+{
+  "lang_name": "English",
+  "welcome_title": "Welcome to OptiShop 2026",
+  "welcome_subtitle": "Your trusted online optician",
+  "menu_home": "Home",
+  "menu_catalog": "Catalog",
+  "menu_cart": "Cart",
+  "menu_login": "Login",
+  "menu_register": "Register",
+  "menu_profile": "My Profile",
+  "menu_admin": "Admin Dashboard",
+  "menu_logout": "Logout",
+  "footer_text": "© 2026 OptiShop. All rights reserved."
+}
