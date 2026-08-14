@@ -107,4 +107,16 @@ class Product {
         $stmt->execute();
         return $stmt->fetchColumn();
     }
+
+    public static function save($data) {
+        $db = Database::getConnection();
+        if (isset($data['id']) && $data['id'] > 0) {
+            $stmt = $db->prepare("UPDATE products SET nom = :nom, description = :description, prix = :prix, stock = :stock, marque = :marque, categorie_id = :categorie_id, genre = :genre, couleur = :couleur, matiere = :matiere, forme = :forme WHERE id = :id");
+            return $stmt->execute($data);
+        } else {
+            $stmt = $db->prepare("INSERT INTO products (nom, description, prix, stock, marque, images, categorie_id, genre, couleur, matiere, forme) VALUES (:nom, :description, :prix, :stock, :marque, :images, :categorie_id, :genre, :couleur, :matiere, :forme)");
+            $data['images'] = '["default.jpg"]';
+            return $stmt->execute($data);
+        }
+    }
 }

@@ -82,5 +82,8 @@ $dir  = ($lang === 'ar') ? 'rtl' : 'ltr';
 
     <!-- Bootstrap 5 JS avec dépendance Popper intégrée -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Script Global du Panier Dynamique -->
+    <script src="<?= BASE_URL; ?>js/cart.js"></script>
+
 </body>
 </html>

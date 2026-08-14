@@ -24,6 +24,7 @@
                 <ul class="nav nav-tabs mb-4" id="profileTab" role="tablist">
                     <li class="nav-item"><button class="nav-link active fw-semibold" data-bs-toggle="tab" data-bs-target="#infos" type="button">Coordonnées</button></li>
                     <li class="nav-item"><button class="nav-link fw-semibold text-danger" data-bs-toggle="tab" data-bs-target="#security" type="button">Changer mot de passe</button></li>
+                    <li class="nav-item"><button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#orders" type="button">Mes Commandes</button></li>
                 </ul>
                 <div class="tab-content">
                     <div class="tab-pane fade show active" id="infos" role="tabpanel">
@@ -52,6 +53,27 @@
                             </div>
                             <button type="submit" class="btn btn-danger text-light fw-bold px-4 shadow-sm"><i class="bi bi-shield-check me-2"></i>Mettre à jour</button>
                         </form>
+                    </div>
+                    <div class="tab-pane fade" id="orders" role="tabpanel">
+                        <?php if (empty($orders)): ?>
+                            <p class="text-muted text-center py-4">Aucune commande trouvée.</p>
+                        <?php else: ?>
+                            <div class="table-responsive">
+                                <table class="table align-middle">
+                                    <thead><tr><th>Commande</th><th>Date</th><th>Total</th><th>Statut</th></tr></thead>
+                                    <tbody>
+                                        <?php foreach ($orders as $order): ?>
+                                            <tr>
+                                                <td>#<?= $order['id']; ?></td>
+                                                <td><?= date('d/m/Y', strtotime($order['created_at'])); ?></td>
+                                                <td><?= number_format($order['total'], 2); ?> TND</td>
+                                                <td><span class="badge bg-info text-dark"><?= htmlspecialchars($order['statut']); ?></span></td>
+                                            </tr>
+                                        <?php endforeach; ?>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <?php endif; ?>
                     </div>
                 </div>
             </div>

@@ -31,6 +31,12 @@ $current_lang      = $_SESSION['lang'] ?? 'fr';
                     </a>
                 </li>
             </ul>
+                <!-- Lien Panier avec Badge dynamique -->
+                <a href="<?= BASE_URL; ?>cart" class="btn btn-outline-info btn-sm position-relative">
+                    <i class="bi bi-cart3"></i>
+                    <span id="cart-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">0</span>
+                </a>
+
 
             <!-- Zone Utilitaires : Switch Langues et Profil connecté -->
             <div class="d-flex align-items-center gap-3 flex-wrap">

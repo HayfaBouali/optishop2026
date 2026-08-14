@@ -72,8 +72,28 @@ class ProductController extends Controller {
         }
         $this->render('product_detail', [
             'product' => $product,
-            'title'   => $product['nom']
+            'title'   => $product['nom'],
+            'reviews' => Review::getByProduct($id),
+            'rating'  => Review::getAverageRating($id)
         ]);
+    }
+
+    public function addReview() {
+        $this->requireRole(['client', 'admin']);
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && $this->validateCsrfToken($_POST['csrf_token'] ?? '')) {
+            $productId = (int)$_POST['product_id'];
+            $rating = (int)$_POST['rating'];
+            $comment = $this->sanitizeInput($_POST['comment'] ?? '');
+
+            if ($productId > 0 && $rating >= 1 && $rating <= 5) {
+                Review::create($_SESSION['user_id'], $productId, $rating, $comment);
+                $_SESSION['success'] = "Votre avis a été publié avec succès.";
+            } else {
+                $_SESSION['error'] = "Données invalides pour l'avis.";
+            }
+        }
+        header('Location: ' . BASE_URL . 'product?id=' . ($_POST['product_id'] ?? 0));
+        exit();
     }
 }
 

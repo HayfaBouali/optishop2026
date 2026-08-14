@@ -108,6 +108,17 @@ class UserController extends Controller {
                 }
             }
         }
-        $this->render('profile', ['user' => $u, 'error' => $error, 'success' => $success]);
+        $orders = Order::getByUser($u['id']);
+        foreach ($orders as &$order) {
+            $order['items'] = Order::getItems($order['id']);
+        }
+        unset($order);
+        
+        $this->render('profile', [
+            'user'   => $u, 
+            'orders' => $orders,
+            'error'  => $error, 
+            'success'=> $success
+        ]);
     }
 }

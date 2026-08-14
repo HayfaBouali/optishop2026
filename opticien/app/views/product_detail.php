@@ -67,12 +67,53 @@
         </div>
     </div>
     <div class="col-md-6 mb-4">
-        <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100 text-center py-4">
-            <h5 class="fw-bold text-dark mb-3 text-start"><i class="bi bi-chat-left-text text-info me-2"></i>Avis clients</h5>
-            <div class="py-3">
-                <i class="bi bi-chat-square-dots display-4 text-muted opacity-25"></i>
-                <p class="text-muted small mt-2">Aucun avis n'a encore été publié.</p>
+        <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+            <h5 class="fw-bold text-dark mb-3"><i class="bi bi-chat-left-text text-info me-2"></i>Avis clients (<?= $rating['count'] ?? 0; ?>)</h5>
+            
+            <?php if (isset($rating['avg_rating']) && $rating['avg_rating'] > 0): ?>
+                <div class="mb-3">
+                    <span class="fs-4 fw-bold text-dark"><?= number_format($rating['avg_rating'], 1); ?>/5</span>
+                    <div class="text-warning">
+                        <?php for ($i=1; $i<=5; $i++): ?><i class="bi bi-star<?= $i <= round($rating['avg_rating']) ? '-fill' : ''; ?>"></i><?php endfor; ?>
+                    </div>
+                </div>
+            <?php endif; ?>
+
+            <div class="overflow-auto mb-3" style="max-height: 250px;">
+                <?php if (empty($reviews)): ?>
+                    <p class="text-muted small">Aucun avis pour le moment.</p>
+                <?php else: ?>
+                    <?php foreach ($reviews as $rev): ?>
+                        <div class="mb-3 border-bottom pb-2">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold small"><?= htmlspecialchars($rev['prenom'] . ' ' . $rev['nom']); ?></span>
+                                <span class="text-warning small"><?= str_repeat('★', $rev['rating']); ?><span class="text-muted"><?= str_repeat('★', 5-$rev['rating']); ?></span></span>
+                            </div>
+                            <p class="small text-secondary mb-0"><?= htmlspecialchars($rev['comment']); ?></p>
+                        </div>
+                    <?php endforeach; ?>
+                <?php endif; ?>
             </div>
+
+            <?php if (isset($_SESSION['user_id'])): ?>
+                <form action="<?= BASE_URL; ?>product/review" method="POST" class="mt-auto">
+                    <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?? ''; ?>">
+                    <input type="hidden" name="product_id" value="<?= $product['id']; ?>">
+                    <div class="mb-2">
+                        <select class="form-select form-select-sm" name="rating" required>
+                            <option value="5">★★★★★ (5/5)</option>
+                            <option value="4">★★★★☆ (4/5)</option>
+                            <option value="3">★★★☆☆ (3/5)</option>
+                            <option value="2">★★☆☆☆ (2/5)</option>
+                            <option value="1">★☆☆☆☆ (1/5)</option>
+                        </select>
+                    </div>
+                    <textarea class="form-control form-control-sm mb-2" name="comment" placeholder="Votre avis..." required></textarea>
+                    <button type="submit" class="btn btn-sm btn-info w-100 fw-bold">Publier</button>
+                </form>
+            <?php else: ?>
+                <p class="small text-muted text-center pt-2"><a href="<?= BASE_URL; ?>login" class="text-info">Connectez-vous</a> pour laisser un avis.</p>
+            <?php endif; ?>
         </div>
     </div>
 </div>
