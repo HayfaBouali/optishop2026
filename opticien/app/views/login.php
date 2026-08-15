@@ -23,7 +23,7 @@
                     <input type="hidden" name="csrf_token" value="<?php echo $csrf_token; ?>">
 
                     <div class="mb-3">
-                        <label for="email" class="form-label fw-semibold">Adresse Email</label>
+                        <label for="email" class="form-label fw-semibold"><?= htmlspecialchars($translations['email'] ?? 'Adresse Email'); ?></label>
                         <div class="input-group">
                             <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-envelope"></i></span>
                             <input type="email" class="form-control bg-light border-start-0" id="email" name="email" value="<?php echo isset($_POST['email']) ? htmlspecialchars($_POST['email']) : ''; ?>" required placeholder="nom@exemple.com">
@@ -31,15 +31,15 @@
                     </div>
 
                     <div class="mb-4">
-                        <label for="password" class="form-label fw-semibold">Mot de passe</label>
+                        <label for="password" class="form-label fw-semibold"><?= htmlspecialchars($translations['password'] ?? 'Mot de passe'); ?></label>
                         <div class="input-group">
                             <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-key"></i></span>
-                            <input type="password" class="form-control bg-light border-start-0" id="password" name="password" required placeholder="Votre mot de passe">
+                            <input type="password" class="form-control bg-light border-start-0" id="password" name="password" required placeholder="***">
                         </div>
                     </div>
 
                     <button type="submit" class="btn btn-info w-100 text-dark fw-bold py-2 shadow-sm">
-                        <i class="bi bi-box-arrow-in-right me-2"></i>Se Connecter
+                        <i class="bi bi-box-arrow-in-right me-2"></i><?= htmlspecialchars($translations['login_btn'] ?? 'Se Connecter'); ?>
                     </button>
                 </form>
 
