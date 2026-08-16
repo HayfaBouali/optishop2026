@@ -8,7 +8,7 @@
                 <div class="text-center mb-4">
                     <i class="bi bi-person-plus-fill text-info fs-1"></i>
                     <h2 class="fw-bold mt-2 text-dark"><?php echo htmlspecialchars($translations['menu_register']); ?></h2>
-                    <p class="text-muted small">Créez votre espace personnel pour commander vos équipements visuels</p>
+                    <p class="text-muted small"><?= htmlspecialchars($translations['register_subtitle'] ?? 'Créez votre espace personnel pour commander vos équipements visuels'); ?></p>
                 </div>
 
                 <?php if (!empty($error)): ?>
@@ -44,7 +44,7 @@
                             <input type="password" class="form-control" id="password" name="password" required minlength="6">
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label for="confirm_password" class="form-label fw-semibold">Confirmation <span class="text-danger">*</span></label>
+                            <label for="confirm_password" class="form-label fw-semibold"><?= htmlspecialchars($translations['confirm_password'] ?? 'Confirmation'); ?> <span class="text-danger">*</span></label>
                             <input type="password" class="form-control" id="confirm_password" name="confirm_password" required>
                         </div>
                     </div>
@@ -65,8 +65,8 @@
                 </form>
 
                 <div class="text-center mt-4">
-                    <p class="small text-muted mb-0">Vous possédez déjà un compte ? 
-                        <a href="<?php echo BASE_URL; ?>login" class="text-info fw-bold text-decoration-none">Connectez-vous ici</a>
+                    <p class="small text-muted mb-0"><?= htmlspecialchars($translations['already_have_account'] ?? 'Vous possédez déjà un compte ?'); ?> 
+                        <a href="<?php echo BASE_URL; ?>login" class="text-info fw-bold text-decoration-none"><?= htmlspecialchars($translations['login_here'] ?? 'Connectez-vous ici'); ?></a>
                     </p>
                 </div>
             </div>

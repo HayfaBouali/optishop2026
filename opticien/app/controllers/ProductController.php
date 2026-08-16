@@ -59,7 +59,7 @@ class ProductController extends Controller {
             'totalPages'    => $totalPages,
             'currentPage'   => $page,
             'params'        => $params,
-            'title'         => 'Notre Catalogue'
+            'title'         => $translations['catalog_title'] ?? 'Notre Catalogue'
         ]);
     }
 

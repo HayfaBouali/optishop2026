@@ -9,16 +9,21 @@
     
     <div class="mt-4 d-flex justify-content-center gap-3 flex-wrap">
         <a href="<?= BASE_URL; ?>products" class="btn btn-info btn-lg text-dark px-4 py-3 fw-bold shadow-sm">
-            <i class="bi bi-shop me-2"></i>Découvrir nos lunettes
+            <i class="bi bi-shop me-2"></i><?= htmlspecialchars($translations['discover_glasses'] ?? 'Découvrir nos lunettes'); ?>
         </a>
     </div>
 </div>
 
 <!-- Section Catégories -->
 <div class="mb-5">
-    <h3 class="fw-bold text-dark mb-4 text-center text-md-start"><i class="bi bi-grid-fill text-info me-2"></i>Nos Catégories d'Équipements</h3>
+    <h3 class="fw-bold text-dark mb-4 text-center text-md-start"><i class="bi bi-grid-fill text-info me-2"></i><?= htmlspecialchars($translations['categories_title'] ?? 'Nos Catégories d\'Équipements'); ?></h3>
     <div class="row">
         <?php foreach ($categories as $cat): ?>
+            <?php 
+                $catSlug = str_replace('-', '_', $cat['slug']);
+                $catName = $translations['cat_' . $catSlug] ?? $cat['nom'];
+                $catDesc = $translations['cat_' . $catSlug . '_desc'] ?? $cat['description'];
+            ?>
             <div class="col-md-3 col-sm-6 mb-4">
                 <div class="card h-100 border-0 shadow-sm overflow-hidden text-center rounded-4 p-3 bg-white">
                     <div class="p-3">
@@ -30,9 +35,9 @@
                         ?> display-4"></i>
                     </div>
                     <div class="card-body p-2">
-                        <h5 class="fw-bold text-dark mb-2"><?= htmlspecialchars($cat['nom']); ?></h5>
-                        <p class="small text-muted mb-3"><?= htmlspecialchars($cat['description']); ?></p>
-                        <a href="<?= BASE_URL; ?>products?categorie_id=<?= $cat['id']; ?>" class="btn btn-sm btn-outline-info w-100 rounded-pill">Voir plus</a>
+                        <h5 class="fw-bold text-dark mb-2"><?= htmlspecialchars($catName); ?></h5>
+                        <p class="small text-muted mb-3"><?= htmlspecialchars($catDesc); ?></p>
+                        <a href="<?= BASE_URL; ?>products?categorie_id=<?= $cat['id']; ?>" class="btn btn-sm btn-outline-info w-100 rounded-pill"><?= htmlspecialchars($translations['view_more'] ?? 'Voir plus'); ?></a>
                     </div>
                 </div>
             </div>
@@ -42,7 +47,7 @@
 
 <!-- Section Produits Vedettes -->
 <div>
-    <h3 class="fw-bold text-dark mb-4 text-center text-md-start"><i class="bi bi-star-fill text-warning me-2"></i>Produits Vedettes</h3>
+    <h3 class="fw-bold text-dark mb-4 text-center text-md-start"><i class="bi bi-star-fill text-warning me-2"></i><?= htmlspecialchars($translations['featured_products'] ?? 'Produits Vedettes'); ?></h3>
     <div class="row">
         <?php foreach ($featured as $prod): ?>
             <div class="col-md-4 mb-4">
@@ -54,12 +59,16 @@
                     <div class="card-body d-flex flex-column p-4">
                         <div class="d-flex justify-content-between align-items-center mb-2">
                             <span class="text-uppercase text-muted small fw-bold"><?= htmlspecialchars($prod['marque']); ?></span>
-                            <span class="badge bg-light text-dark"><?= htmlspecialchars($prod['genre']); ?></span>
+                            <?php 
+                                $genreKey = 'gender_' . strtolower($prod['genre'] ?? '');
+                                $genreLabel = $translations[$genreKey] ?? $prod['genre'];
+                            ?>
+                            <span class="badge bg-light text-dark"><?= htmlspecialchars($genreLabel); ?></span>
                         </div>
                         <h5 class="card-title fw-bold text-dark mb-2"><?= htmlspecialchars($prod['nom']); ?></h5>
                         <p class="card-text text-secondary small flex-grow-1"><?= htmlspecialchars($prod['description']); ?></p>
                         <hr class="my-3 text-muted">
-                        <a href="<?= BASE_URL; ?>product?id=<?= $prod['id']; ?>" class="btn btn-dark w-100 rounded-pill py-2"><i class="bi bi-eye me-2"></i>Voir les détails</a>
+                        <a href="<?= BASE_URL; ?>product?id=<?= $prod['id']; ?>" class="btn btn-dark w-100 rounded-pill py-2"><i class="bi bi-eye me-2"></i><?= htmlspecialchars($translations['view_details'] ?? 'Voir les détails'); ?></a>
                     </div>
                 </div>
             </div>
