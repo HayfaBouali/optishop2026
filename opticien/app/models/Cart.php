@@ -88,7 +88,6 @@ class Cart {
         }
         return $items;
     }
-}
 
     public static function add($productId, $quantity = 1) {
         self::init();
