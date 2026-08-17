@@ -47,11 +47,6 @@
                     <p class="small text-muted mb-0"><?= htmlspecialchars($translations['dont_have_account'] ?? "Vous n'avez pas encore de compte ?"); ?> 
                         <a href="<?php echo BASE_URL; ?>register" class="text-info fw-bold text-decoration-none"><?= htmlspecialchars($translations['register_here'] ?? 'Créez-en un ici'); ?></a>
                     </p>
-                    <div class="mt-4 p-3 bg-light rounded-3 border">
-                        <span class="small text-danger fw-bold d-block"><i class="bi bi-shield-fill-exclamation me-1"></i><?= htmlspecialchars($translations['test_account_title'] ?? 'Espace de Test Opticien :'); ?></span>
-                        <code class="small d-block mt-1 text-dark">Email : admin@optishop.tn</code>
-                        <code class="small d-block text-dark">MDP : admin123</code>
-                    </div>
                 </div>
             </div>
         </div>
