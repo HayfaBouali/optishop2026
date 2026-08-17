@@ -56,7 +56,7 @@
                                 <div class="btn-group shadow-sm rounded-pill overflow-hidden">
                                     <button class="btn btn-light btn-sm px-3" onclick='showEditModal(<?= json_encode($p, JSON_HEX_APOS | JSON_HEX_QUOT); ?>)' title="Modifier"><i class="bi bi-pencil-square text-info"></i></button>
                                     <form action="<?= BASE_URL; ?>admin/products/delete" method="POST" onsubmit="return confirm('Supprimer ce produit ?');" class="d-inline">
-                                        <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token']; ?>">
+                                        <input type="hidden" name="csrf_token" value="<?= $csrf_token; ?>">
                                         <input type="hidden" name="id" value="<?= $p['id']; ?>">
                                         <button type="submit" class="btn btn-light btn-sm px-3 text-danger" title="Supprimer"><i class="bi bi-trash"></i></button>
                                     </form>

@@ -3,8 +3,8 @@
 // Gestion de la connexion PDO centralisée
 
 define('DB_HOST', 'localhost');
-define('DB_PORT', '3306');
-define('DB_NAME', 'optishop');
+define('DB_PORT', '3307');
+define('DB_NAME', 'optishop2026');
 define('DB_USER', 'root');
 define('DB_PASS', '');
 define('DB_CHARSET', 'utf8mb4');
